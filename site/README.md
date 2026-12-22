@@ -11,8 +11,20 @@ site/
   mkdocs.yml               Site config: docs_dir ../docs, output in site/build/, nav, current versions
   requirements.txt         Pinned MkDocs versions
   hooks/current_alias.py   Generates /<product>/current/ at build time
-  overrides/               Theme overrides: brand.css, logos and favicon
+  hooks/home_template.py   Renders the home page with overrides/home.html
+  overrides/               Theme overrides:
+    main.html              Touch icons (favicon-180/192/512.png)
+    home.html              Site-only landing page (hero and cards); docs/README.md is the GitHub version
+    stylesheets/brand.css  Brand colours (dark and light schemes), rounded tables and code blocks
+    assets/branding/       Wordmark (white for the navy header, navy for light backgrounds) and favicons
 ```
+
+## Branding
+
+The look follows www.virtualvaults.com: navy `#15184F` / `#0D0F31`, accent blue `#2828D7`, beige `#F9F8F7` /
+`#F2EEEB` / `#ECE6E1`. The site defaults to dark mode and follows the reader's system preference, with a toggle in
+the header. The website font (Söhne) is licensed and must not be shipped; the site uses Inter and JetBrains Mono
+instead. If you change the home page cards in `overrides/home.html`, update the links in `docs/README.md` too.
 
 ## Local preview and build
 

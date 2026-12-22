@@ -4,6 +4,10 @@ site_url: https://dev.virtualvaults.com/
 repo_url: https://github.com/virtualvaults/dev-virtualvaults-com
 repo_name: virtualvaults/dev-virtualvaults-com
 edit_uri: ""
+copyright: >-
+  &copy; Virtual Vaults. Documentation licensed under
+  <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  Virtual Vaults names and logos are trademarks and not covered by the licence.
 
 # Paths are relative to this file. Content lives in ../docs so it reads well on GitHub.
 docs_dir: ../docs
@@ -12,11 +16,30 @@ site_dir: build
 theme:
   name: material
   custom_dir: overrides
-  logo: assets/branding/vv-logo-white.svg
+  logo: assets/branding/vv-wordmark-white.svg
   favicon: assets/branding/favicon.png
+  icon:
+    repo: fontawesome/brands/github
+  # Closest free match to the website's licensed Söhne font, which must not be shipped.
+  font:
+    text: Inter
+    code: JetBrains Mono
+  # Dark first: used when the system prefers dark or states no preference. Colours are in brand.css.
   palette:
-    primary: custom
-    accent: custom
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
   features:
     - navigation.tabs
     - navigation.sections
@@ -28,8 +51,10 @@ extra_css:
 
 hooks:
   - hooks/current_alias.py
+  - hooks/home_template.py
 
 extra:
+  generator: false
   # Version that /<product>/current/ mirrors. Bump when a new version ships.
   current_versions:
     mcp: v1
