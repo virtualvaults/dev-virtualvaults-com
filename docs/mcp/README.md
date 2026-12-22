@@ -2,6 +2,9 @@
 
 The Virtual Vaults MCP connector gives AI clients read-only access to documents in Workspaces and Data Rooms.
 
+**Setting up or using the connector?** See <https://www.virtualvaults.com/mcp> for end-user setup and help.
+This section contains the technical specification for developers and integration partners.
+
 The current version is **v1**: [specification](v1/README.md) and [PDF](v1/virtual-vaults-mcp-specification.pdf).
 
 ## Versions

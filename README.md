@@ -3,6 +3,12 @@
 Technical documentation for developers and third parties integrating with [Virtual Vaults](https://www.virtualvaults.com/).
 You can read it here on GitHub or on the documentation site at <https://dev.virtualvaults.com/>.
 
+> **Looking for product information?**
+> - **MCP connector**: setup and help for end users at <https://www.virtualvaults.com/mcp>
+> - **Virtual Vaults API**: product information at <https://www.virtualvaults.com/api>
+>
+> This repository contains the technical specifications for developers and integration partners.
+
 ## Available documentation
 
 | Product | Description | Documentation |
@@ -11,6 +17,7 @@ You can read it here on GitHub or on the documentation site at <https://dev.virt
 
 ### MCP connector
 
+- Setting up or using the connector as an end user: <https://www.virtualvaults.com/mcp>
 - Current specification (v1): [read on GitHub](docs/mcp/v1/README.md) or [download the PDF](docs/mcp/v1/virtual-vaults-mcp-specification.pdf)
 - Stable links that always point to the latest version:
   - Web page: <https://dev.virtualvaults.com/mcp/current/>
@@ -19,7 +26,8 @@ You can read it here on GitHub or on the documentation site at <https://dev.virt
 
 ## Coming later
 
-- [Public API](docs/api/README.md): reference documentation for the Virtual Vaults Public API.
+- [Public API](docs/api/README.md): reference documentation for the Virtual Vaults Public API. For API
+  information today, see <https://www.virtualvaults.com/api>.
 - [Integrations](docs/integrations/README.md): guides for third parties, such as authentication and getting started.
 - [Platform](docs/platform/README.md): technical documentation for the Virtual Vaults platform.
 
