@@ -7,6 +7,14 @@ This section contains the technical specification for developers and integration
 
 The current version is **v1**: [specification](v1/README.md) and [PDF](v1/virtual-vaults-mcp-specification.pdf).
 
+## Custom connections
+
+The Virtual Vaults MCP connector is available in Microsoft 365 Copilot, ChatGPT and Claude. See
+<https://www.virtualvaults.com/mcp> to get started.
+
+Building a custom MCP client? Contact [Virtual Vaults support](https://support.virtualvaults.com/) to arrange
+access. We prefer OAuth Client ID Metadata Documents (CIMD) for client registration.
+
 ## Versions
 
 | Version | Specification | PDF |

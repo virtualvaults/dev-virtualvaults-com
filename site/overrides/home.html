@@ -22,25 +22,18 @@
     </ul>
   </article>
 
-  <article class="vv-card">
-    <span class="vv-badge">Coming soon</span>
-    <h2><a href="{{ 'api/' | url }}">Public API</a></h2>
-    <p>Reference documentation for the Virtual Vaults Public API.</p>
+  <article class="vv-card vv-card--featured">
+    <h2>Public API</h2>
+    <p>REST API for integration partners: tenants, document trees and files, and Q&amp;A questions.</p>
+    <div class="vv-card__actions">
+      <a class="vv-button vv-button--primary" href="{{ 'api/current/' | url }}">Read the reference</a>
+      <a class="vv-button" href="{{ 'api/current/openapi.json' | url }}">Download OpenAPI</a>
+    </div>
     <ul class="vv-card__links">
+      <li><a href="{{ 'api/' | url }}">Versions and stable links</a></li>
+      <li><a href="{{ 'api/changelog/' | url }}">Changelog</a></li>
       <li><a href="https://www.virtualvaults.com/api">About the Virtual Vaults API</a></li>
     </ul>
-  </article>
-
-  <article class="vv-card">
-    <span class="vv-badge">Coming soon</span>
-    <h2><a href="{{ 'integrations/' | url }}">Integrations</a></h2>
-    <p>Guides for third parties integrating with Virtual Vaults, such as authentication and getting started.</p>
-  </article>
-
-  <article class="vv-card">
-    <span class="vv-badge">Coming soon</span>
-    <h2><a href="{{ 'platform/' | url }}">Platform</a></h2>
-    <p>Technical documentation for the Virtual Vaults platform.</p>
   </article>
 </div>
 {% endblock %}

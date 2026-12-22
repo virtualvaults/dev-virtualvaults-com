@@ -12,6 +12,7 @@ site/
   requirements.txt         Pinned MkDocs versions
   hooks/current_alias.py   Generates /<product>/current/ at build time
   hooks/home_template.py   Renders the home page with overrides/home.html
+  scripts/openapi_to_markdown.py  Generates docs/api/v<n>/README.md from openapi.json
   overrides/               Theme overrides:
     main.html              Touch icons (favicon-180/192/512.png)
     home.html              Site-only landing page (hero and cards); docs/README.md is the GitHub version
@@ -22,9 +23,11 @@ site/
 ## Branding
 
 The look follows www.virtualvaults.com: navy `#15184F` / `#0D0F31`, accent blue `#2828D7`, beige `#F9F8F7` /
-`#F2EEEB` / `#ECE6E1`. The site defaults to dark mode and follows the reader's system preference, with a toggle in
-the header. The website font (Söhne) is licensed and must not be shipped; the site uses Inter and JetBrains Mono
-instead. If you change the home page cards in `overrides/home.html`, update the links in `docs/README.md` too.
+`#F2EEEB` / `#ECE6E1`. Light mode (beige) is the default for every reader, regardless of OS setting; dark mode is
+available via the toggle in the header, and the browser remembers the choice. The website font (Söhne) is licensed
+and must not be shipped; the site uses Inter and JetBrains Mono instead. The header shows the white wordmark at all
+widths (on narrow screens after the menu button) instead of the site title. If you change the home page cards in
+`overrides/home.html`, update the links in `docs/README.md` too.
 
 ## Local preview and build
 
@@ -59,9 +62,12 @@ docs/
     v1/                        One folder per major version (v1, v2, ...); never rename or delete
       README.md                Specification (Markdown source of truth)
       virtual-vaults-mcp-specification.pdf
-  api/                         Public API reference (future, e.g. api/v1/openapi.json)
-  integrations/                Third-party guides: authentication, getting started (future)
-  platform/                    Platform technical docs (future)
+  api/                         Public API
+    README.md                  Overview: current version, access, versions table, stable links
+    changelog.md
+    v1/
+      openapi.json             OpenAPI specification (source of truth)
+      README.md                Reference generated from openapi.json; don't edit by hand
 ```
 
 Rules:
@@ -82,19 +88,37 @@ Stable URLs:
 | MCP spec PDF, v1 | `https://dev.virtualvaults.com/mcp/v1/virtual-vaults-mcp-specification.pdf` |
 | MCP spec web page, latest | `https://dev.virtualvaults.com/mcp/current/` |
 | MCP spec web page, v1 | `https://dev.virtualvaults.com/mcp/v1/` |
+| API reference, latest | `https://dev.virtualvaults.com/api/current/` |
+| OpenAPI specification, latest | `https://dev.virtualvaults.com/api/current/openapi.json` |
+| OpenAPI specification, v1 | `https://dev.virtualvaults.com/api/v1/openapi.json` |
+
+## Public API reference
+
+`docs/api/v<n>/openapi.json` is the source of truth. `docs/api/v<n>/README.md` is generated from it, so it reads
+well on GitHub and on the site. After changing `openapi.json`, regenerate the reference from the repository root:
+
+```powershell
+python site\scripts\openapi_to_markdown.py docs\api\v1\openapi.json docs\api\v1\README.md
+```
+
+CI runs the same command with `--check` and fails if the committed reference is out of date. The script documents
+only the versioned paths (`/v1/...`); the unversioned aliases are mentioned once. Never publish internal hosts: the
+`servers` entry must be `https://api.virtualvaults.com`.
 
 ## Publishing a new version
 
 1. Copy `docs/<product>/v<n>/` to `docs/<product>/v<n+1>/` and update it.
-2. Regenerate the PDF from the updated `README.md` and keep the same file name.
+2. MCP: regenerate the PDF from the updated `README.md` and keep the same file name. API: replace `openapi.json`
+   and regenerate `README.md` with the script above (also add the new version to the `--check` step in
+   `.github/workflows/pages.yml`).
 3. In `site/mkdocs.yml`, set `extra.current_versions.<product>` to `v<n+1>` and add the version to `nav`.
 4. Update `docs/<product>/README.md` (current version, versions table), `docs/<product>/changelog.md` and the root
    `README.md`.
-5. After merging, create a GitHub Release tagged `<product>-v<major>.<minor>` (e.g. `mcp-v2.0`). Subscribers follow
-   <https://github.com/virtualvaults/dev-virtualvaults-com/releases.atom>.
+5. After merging, create a GitHub Release tagged `<product>-v<major>.<minor>` (e.g. `mcp-v2.0`, `api-v2.0`).
+   Subscribers follow <https://github.com/virtualvaults/dev-virtualvaults-com/releases.atom>.
 
 Generated specs from product repositories (e.g. OpenAPI JSON) should be committed by their CI into the matching
-version folder, e.g. `docs/api/v1/openapi.json`.
+version folder, e.g. `docs/api/v1/openapi.json`, together with the regenerated `README.md`.
 
 ## Custom domain
 
