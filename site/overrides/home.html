@@ -1,0 +1,46 @@
+{% extends "main.html" %}
+
+{#- Site-only landing page. docs/README.md holds the same links as plain Markdown for github.com. -#}
+{% block content %}
+<section class="vv-hero">
+  <h1>Virtual Vaults developer documentation</h1>
+  <p>Technical documentation for developers and third parties integrating with Virtual Vaults.</p>
+</section>
+
+<div class="vv-cards">
+  <article class="vv-card vv-card--featured">
+    <h2>MCP connector</h2>
+    <p>Read-only access to documents in Virtual Vaults Workspaces and Data Rooms for AI clients.</p>
+    <div class="vv-card__actions">
+      <a class="vv-button vv-button--primary" href="{{ 'mcp/current/' | url }}">Read the specification</a>
+      <a class="vv-button" href="{{ 'mcp/current/virtual-vaults-mcp-specification.pdf' | url }}">Download PDF</a>
+    </div>
+    <ul class="vv-card__links">
+      <li><a href="{{ 'mcp/' | url }}">Versions and stable links</a></li>
+      <li><a href="{{ 'mcp/changelog/' | url }}">Changelog</a></li>
+      <li><a href="https://www.virtualvaults.com/mcp">End-user setup and help</a></li>
+    </ul>
+  </article>
+
+  <article class="vv-card">
+    <span class="vv-badge">Coming soon</span>
+    <h2><a href="{{ 'api/' | url }}">Public API</a></h2>
+    <p>Reference documentation for the Virtual Vaults Public API.</p>
+    <ul class="vv-card__links">
+      <li><a href="https://www.virtualvaults.com/api">About the Virtual Vaults API</a></li>
+    </ul>
+  </article>
+
+  <article class="vv-card">
+    <span class="vv-badge">Coming soon</span>
+    <h2><a href="{{ 'integrations/' | url }}">Integrations</a></h2>
+    <p>Guides for third parties integrating with Virtual Vaults, such as authentication and getting started.</p>
+  </article>
+
+  <article class="vv-card">
+    <span class="vv-badge">Coming soon</span>
+    <h2><a href="{{ 'platform/' | url }}">Platform</a></h2>
+    <p>Technical documentation for the Virtual Vaults platform.</p>
+  </article>
+</div>
+{% endblock %}
