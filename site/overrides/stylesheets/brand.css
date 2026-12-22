@@ -1,0 +1,9 @@
+/* Brand colours from vv-logo-blue.svg (#2828D7) and vv-logo-shield-blue.svg (#00007F). */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #00007f;
+  --md-primary-fg-color--light: #2828d7;
+  --md-primary-fg-color--dark: #000059;
+  --md-accent-fg-color: #2828d7;
+  --md-typeset-a-color: #2828d7;
+}
