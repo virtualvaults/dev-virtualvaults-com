@@ -31,7 +31,7 @@ python -m venv .venv
   as the folder's `index.html`.
 - Use GitHub-flavoured Markdown only: headings, tables, lists, fenced code blocks, links. Don't use MkDocs-only syntax
   (admonitions, tabs, attribute lists) or GitHub alerts (`> [!NOTE]`); neither renders on both.
-- Link between pages with relative links to the `.md` file, e.g. `[v1](v1/README.md)`. These work on GitHub and on
+- Link between pages with relative links to the `.md` file, e.g. link to `v1/README.md` from `docs/mcp/README.md`. These work on GitHub and on
   the site.
 - `current/` folders exist only on the site, so link to them with absolute URLs
   (`https://dev.virtualvaults.com/mcp/current/`). On GitHub, link to the current version folder directly.
