@@ -1,0 +1,48 @@
+site_name: Virtual Vaults Developer Documentation
+site_description: Technical documentation for developers and third parties integrating with Virtual Vaults.
+site_url: https://dev.virtualvaults.com/
+repo_url: https://github.com/virtualvaults/dev-virtualvaults-com
+repo_name: virtualvaults/dev-virtualvaults-com
+edit_uri: ""
+
+theme:
+  name: material
+  logo: assets/branding/vv-logo-white.svg
+  favicon: assets/branding/favicon.png
+  palette:
+    primary: custom
+    accent: custom
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+
+extra_css:
+  - stylesheets/brand.css
+
+hooks:
+  - hooks/current_alias.py
+
+extra:
+  # Version that /<product>/current/ mirrors. Bump when a new version ships.
+  current_versions:
+    mcp: v1
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - MCP:
+      - mcp/index.md
+      - Current specification: mcp/current/index.md
+      - Versions:
+          - v1: mcp/v1/index.md
+      - Changelog: mcp/changelog.md
+  - Public API: api/index.md
+  - Integrations: integrations/index.md
+  - Platform: platform/index.md
