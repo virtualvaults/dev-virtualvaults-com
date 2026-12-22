@@ -25,6 +25,8 @@ jobs:
           cache: pip
           cache-dependency-path: site/requirements.txt
       - run: pip install -r site/requirements.txt
+      - name: Check generated API reference is up to date
+        run: python site/scripts/openapi_to_markdown.py docs/api/v1/openapi.json docs/api/v1/README.md --check
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - run: mkdocs build --strict --config-file site/mkdocs.yml

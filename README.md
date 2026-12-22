@@ -14,22 +14,30 @@ You can read it here on GitHub or on the documentation site at <https://dev.virt
 | Product | Description | Documentation |
 | -- | -- | -- |
 | MCP connector | Read-only access to documents in Virtual Vaults Workspaces and Data Rooms for AI clients, using the Model Context Protocol. | [Overview](docs/mcp/README.md) |
+| Public API | REST API for integration partners: tenants, document trees and files, and Q&A questions. | [Overview](docs/api/README.md) |
 
 ### MCP connector
 
-- Setting up or using the connector as an end user: <https://www.virtualvaults.com/mcp>
+- Setting up or using the connector as an end user: <https://www.virtualvaults.com/mcp>. The connector is
+  available in Microsoft 365 Copilot, ChatGPT and Claude.
 - Current specification (v1): [read on GitHub](docs/mcp/v1/README.md) or [download the PDF](docs/mcp/v1/virtual-vaults-mcp-specification.pdf)
 - Stable links that always point to the latest version:
   - Web page: <https://dev.virtualvaults.com/mcp/current/>
   - PDF: <https://dev.virtualvaults.com/mcp/current/virtual-vaults-mcp-specification.pdf>
 - [Versions and changelog](docs/mcp/changelog.md)
+- Building a custom MCP client? Contact [Virtual Vaults support](https://support.virtualvaults.com/) to arrange
+  access. We prefer OAuth Client ID Metadata Documents (CIMD) for client registration.
 
-## Coming later
+### Public API
 
-- [Public API](docs/api/README.md): reference documentation for the Virtual Vaults Public API. For API
-  information today, see <https://www.virtualvaults.com/api>.
-- [Integrations](docs/integrations/README.md): guides for third parties, such as authentication and getting started.
-- [Platform](docs/platform/README.md): technical documentation for the Virtual Vaults platform.
+- Product information: <https://www.virtualvaults.com/api>
+- Current reference (v1): [read on GitHub](docs/api/v1/README.md) or [download the OpenAPI specification](docs/api/v1/openapi.json)
+- Stable links that always point to the latest version:
+  - Web page: <https://dev.virtualvaults.com/api/current/>
+  - OpenAPI: <https://dev.virtualvaults.com/api/current/openapi.json>
+- [Versions and changelog](docs/api/changelog.md)
+- API access requires an OAuth client issued by Virtual Vaults. To build a custom integration, contact
+  [Virtual Vaults support](https://support.virtualvaults.com/) to request access.
 
 ## Updates
 

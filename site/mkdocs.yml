@@ -24,22 +24,21 @@ theme:
   font:
     text: Inter
     code: JetBrains Mono
-  # Dark first: used when the system prefers dark or states no preference. Colours are in brand.css.
+  # Light (beige) is the default for everyone, regardless of OS setting; dark is available via the toggle,
+  # which the browser remembers. Colours are in brand.css.
   palette:
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
+    - scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - navigation.tabs
     - navigation.sections
@@ -58,6 +57,7 @@ extra:
   # Version that /<product>/current/ mirrors. Bump when a new version ships.
   current_versions:
     mcp: v1
+    api: v1
 
 # GitHub-flavoured Markdown only, so every page also renders correctly on github.com.
 markdown_extensions:
@@ -73,6 +73,9 @@ nav:
       - Versions:
           - v1: mcp/v1/README.md
       - Changelog: mcp/changelog.md
-  - Public API: api/README.md
-  - Integrations: integrations/README.md
-  - Platform: platform/README.md
+  - Public API:
+      - api/README.md
+      - Current reference: api/current/README.md
+      - Versions:
+          - v1: api/v1/README.md
+      - Changelog: api/changelog.md
