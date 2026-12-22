@@ -12,8 +12,8 @@ def on_files(files, config):
     for product, version in config.extra.get("current_versions", {}).items():
         version_prefix = f"{product}/{version}/"
         alias_prefix = f"{product}/current/"
-        if files.get_file_from_path(f"{version_prefix}index.md") is None:
-            raise PluginError(f"current_versions.{product} points to missing {version_prefix}index.md")
+        if files.get_file_from_path(f"{version_prefix}README.md") is None:
+            raise PluginError(f"current_versions.{product} points to missing {version_prefix}README.md")
         if any(f.src_uri.startswith(alias_prefix) for f in files):
             raise PluginError(f"docs/{alias_prefix} is generated; remove its source files")
         for f in list(files):

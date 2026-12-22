@@ -426,5 +426,5 @@ FodyWeavers.xsd
 #*.lscache
 
 # MkDocs
-/site/
+/site/build/
 /.venv/

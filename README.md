@@ -1,79 +1,40 @@
 # Virtual Vaults developer documentation
 
-Source for the public developer documentation site, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
-and deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+Technical documentation for developers and third parties integrating with [Virtual Vaults](https://www.virtualvaults.com/).
+You can read it here on GitHub or on the documentation site at <https://dev.virtualvaults.com/>.
 
-- Site: <https://dev.virtualvaults.com/>
-- This repo holds published documentation only. Product code lives in the private product repositories.
+## Available documentation
 
-## Local build
+| Product | Description | Documentation |
+| -- | -- | -- |
+| MCP connector | Read-only access to documents in Virtual Vaults Workspaces and Data Rooms for AI clients, using the Model Context Protocol. | [Overview](docs/mcp/README.md) |
 
-```powershell
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\mkdocs serve          # preview at http://127.0.0.1:8000/
-.venv\Scripts\mkdocs build --strict # same check as CI
-```
+### MCP connector
 
-## Structure and URL scheme
+- Current specification (v1): [read on GitHub](docs/mcp/v1/README.md) or [download the PDF](docs/mcp/v1/virtual-vaults-mcp-specification.pdf)
+- Stable links that always point to the latest version:
+  - Web page: <https://dev.virtualvaults.com/mcp/current/>
+  - PDF: <https://dev.virtualvaults.com/mcp/current/virtual-vaults-mcp-specification.pdf>
+- [Versions and changelog](docs/mcp/changelog.md)
 
-```text
-docs/
-  index.md                     Home
-  mcp/                         MCP connector
-    index.md                   Overview and version table
-    changelog.md
-    v1/                        One folder per major version (v1, v2, ...); never rename or delete
-      index.md                 Specification (Markdown source of truth)
-      virtual-vaults-mcp-specification.pdf
-  api/                         Public API reference (future, e.g. api/v1/openapi.json)
-  integrations/                Third-party guides: authentication, getting started (future)
-  platform/                    Platform technical docs (future)
-  assets/branding/             Logos and favicon
-```
+## Coming later
 
-Rules:
+- [Public API](docs/api/README.md): reference documentation for the Virtual Vaults Public API.
+- [Integrations](docs/integrations/README.md): guides for third parties, such as authentication and getting started.
+- [Platform](docs/platform/README.md): technical documentation for the Virtual Vaults platform.
 
-- Paths are lowercase kebab-case, no spaces. Product folders are short slugs (`mcp`, `api`).
-- Every versioned product has `/<product>/v<major>/` folders. Published versions are permanent: fix typos in place,
-  but never remove or rename a version folder or file.
-- `/<product>/current/` is **generated at build time** by `hooks/current_alias.py` as a copy of the version set in
-  `mkdocs.yml` under `extra.current_versions`. Do not commit files under `docs/<product>/current/`.
-- File names stay the same across versions, so swapping `current` for `v1` (or back) in a URL always works.
+## Updates
 
-Stable URLs:
+New versions are announced as [GitHub Releases](https://github.com/virtualvaults/dev-virtualvaults-com/releases).
+Subscribe to the [release feed](https://github.com/virtualvaults/dev-virtualvaults-com/releases.atom) to be notified.
 
-| What | URL |
-| -- | -- |
-| MCP spec PDF, latest (give this to partners) | `https://dev.virtualvaults.com/mcp/current/virtual-vaults-mcp-specification.pdf` |
-| MCP spec PDF, v1 | `https://dev.virtualvaults.com/mcp/v1/virtual-vaults-mcp-specification.pdf` |
-| MCP spec web page, latest | `https://dev.virtualvaults.com/mcp/current/` |
-| MCP spec web page, v1 | `https://dev.virtualvaults.com/mcp/v1/` |
+## Support
 
-## Publishing a new version
+This repository is maintained by Virtual Vaults. Pull requests are not accepted. For questions about this
+documentation or about integrating with Virtual Vaults, contact [Virtual Vaults support](https://support.virtualvaults.com/).
 
-1. Copy `docs/<product>/v<n>/` to `docs/<product>/v<n+1>/` and update it.
-2. Regenerate the PDF from the updated `index.md` and keep the same file name.
-3. Set `extra.current_versions.<product>` to `v<n+1>` in `mkdocs.yml`, add the version to `nav`, and update
-   `docs/<product>/index.md` and `changelog.md`.
-4. After merging, create a GitHub Release tagged `<product>-v<major>.<minor>` (e.g. `mcp-v2.0`). Subscribers follow
-   <https://github.com/virtualvaults/dev-virtualvaults-com/releases.atom>.
+## Licence
 
-Generated specs from product repositories (e.g. OpenAPI JSON) should be committed by their CI into the matching
-version folder, e.g. `docs/api/v1/openapi.json`.
-
-## Custom domain
-
-The site is served at `dev.virtualvaults.com`. The domain is configured in this repo's Settings > Pages, not in a
-`CNAME` file: with the GitHub Actions source, GitHub ignores `CNAME` files, so do not add one. The github.io URL
-(`https://virtualvaults.github.io/dev-virtualvaults-com/`) redirects to the custom domain.
-
-Setup, for reference:
-
-1. `virtualvaults.com` verified for the `virtualvaults` organization (Organization settings > Pages) via the TXT
-   record `_github-pages-challenge-virtualvaults.virtualvaults.com`.
-2. DNS record `CNAME dev -> virtualvaults.github.io`.
-3. Custom domain `dev.virtualvaults.com` set in this repo's Settings > Pages, with **Enforce HTTPS** enabled once
-   the certificate is issued.
-4. `site_url` in `mkdocs.yml` set to `https://dev.virtualvaults.com/`. Internal links are relative, so changing the
-   domain only requires updating `site_url` and the repo setting.
+The documentation content in this repository is licensed under the
+[Creative Commons Attribution 4.0 International licence (CC BY 4.0)](LICENSE).
+Virtual Vaults names and logos are trademarks of Virtual Vaults and are not covered by this licence.

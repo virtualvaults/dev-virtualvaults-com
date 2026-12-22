@@ -5,8 +5,13 @@ repo_url: https://github.com/virtualvaults/dev-virtualvaults-com
 repo_name: virtualvaults/dev-virtualvaults-com
 edit_uri: ""
 
+# Paths are relative to this file. Content lives in ../docs so it reads well on GitHub.
+docs_dir: ../docs
+site_dir: build
+
 theme:
   name: material
+  custom_dir: overrides
   logo: assets/branding/vv-logo-white.svg
   favicon: assets/branding/favicon.png
   palette:
@@ -29,20 +34,20 @@ extra:
   current_versions:
     mcp: v1
 
+# GitHub-flavoured Markdown only, so every page also renders correctly on github.com.
 markdown_extensions:
-  - admonition
   - tables
   - toc:
       permalink: true
 
 nav:
-  - Home: index.md
+  - Home: README.md
   - MCP:
-      - mcp/index.md
-      - Current specification: mcp/current/index.md
+      - mcp/README.md
+      - Current specification: mcp/current/README.md
       - Versions:
-          - v1: mcp/v1/index.md
+          - v1: mcp/v1/README.md
       - Changelog: mcp/changelog.md
-  - Public API: api/index.md
-  - Integrations: integrations/index.md
-  - Platform: platform/index.md
+  - Public API: api/README.md
+  - Integrations: integrations/README.md
+  - Platform: platform/README.md
